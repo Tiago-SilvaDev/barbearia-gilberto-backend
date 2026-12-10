@@ -29,7 +29,7 @@ public CorsConfigurationSource corsConfigurationSource() {
     CorsConfiguration configuracao = new CorsConfiguration();
 
     configuracao.setAllowedOrigins(
-        List.of("http://localhost:4200")
+        List.of("http://localhost:4200","https://sistema-barbearia-gilberto.vercel.app")
     );
 
     configuracao.setAllowedMethods(

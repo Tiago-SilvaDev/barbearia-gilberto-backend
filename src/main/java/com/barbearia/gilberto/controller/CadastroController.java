@@ -11,7 +11,7 @@ import com.barbearia.gilberto.repository.CadastroRepository;
 import com.barbearia.gilberto.model.Cadastro;
 @RestController
 @RequestMapping("/clientes")
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = "http://localhost:4200","https://sistema-barbearia-gilberto.vercel.app")
 public class CadastroController {
 
     @Autowired
