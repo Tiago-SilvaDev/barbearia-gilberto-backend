@@ -10,6 +10,7 @@ import java.time.LocalTime;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -45,11 +46,16 @@ public class AgendamentoService {
     @Autowired
     private ProfissionalRepository profissionalRepository;
 
-
     // Criar agendamento usando o usuário autenticado pelo JWT
     public Agendamento salvarAgendamento(
             Agendamento agendamento,
             String email) {
+
+        System.out.println("========== DIAGNÓSTICO DE AGENDAMENTO ==========");
+        System.out.println("Horário escolhido: " + agendamento.getDataHoraInicio());
+        System.out.println("Horário do servidor: " + LocalDateTime.now());
+        System.out.println("Fuso do servidor: " + ZoneId.systemDefault());
+        System.out.println("=================================================");
 
         Usuario usuario = usuarioRepository.findByEmail(email)
                 .orElseThrow(
@@ -123,7 +129,6 @@ public class AgendamentoService {
 
         return agendamentoRepository.save(agendamento);
     }
-
 
     public List<LocalTime> bucarAgendamentosDoDia(
             Integer profissionalId,
@@ -209,7 +214,6 @@ public class AgendamentoService {
         return horariosDisponiveis;
     }
 
-
     // Busca os agendamentos pelo usuário autenticado
     public List<Agendamento> buscarPorUsuarioAutenticado(String email) {
 
@@ -221,13 +225,11 @@ public class AgendamentoService {
         return agendamentoRepository.findByUsuarioId(usuario.getId());
     }
 
-
     // Método antigo mantido
     public List<Agendamento> buscarPorUsuario(Integer usuarioId) {
 
         return agendamentoRepository.findByUsuarioId(usuarioId);
     }
-
 
     // Verifica se o agendamento pertence ao usuário autenticado
     private Agendamento buscarAgendamentoDoUsuario(
@@ -253,7 +255,6 @@ public class AgendamentoService {
         return agendamento;
     }
 
-
     // Cancelar agendamento verificando o proprietário
     public void cancelarAgendamendo(
             Integer agendamentoId,
@@ -272,7 +273,6 @@ public class AgendamentoService {
 
         agendamentoRepository.save(agendamento);
     }
-
 
     // Remarcar agendamento verificando o proprietário
     public Agendamento remarcarAgendamento(
@@ -351,7 +351,6 @@ public class AgendamentoService {
         return agendamentoRepository.save(agendamento);
     }
 
-
     public List<Agendamento> buscarAgendamentosDoDia() {
 
         LocalDate hoje = LocalDate.now();
@@ -364,7 +363,6 @@ public class AgendamentoService {
                 fim
         );
     }
-
 
     public BigDecimal calcularFaturamentoPrevistoHoje() {
 
@@ -389,7 +387,6 @@ public class AgendamentoService {
         return total;
     }
 
-
     public BigDecimal calcularFaturamentoRealizadoHoje() {
 
         BigDecimal total = BigDecimal.ZERO;
@@ -413,7 +410,6 @@ public class AgendamentoService {
         return total;
     }
 
-
     public long contarCancelamentosNoMes() {
 
         LocalDate hoje = LocalDate.now();
@@ -431,7 +427,6 @@ public class AgendamentoService {
                 "CANCELADO"
         );
     }
-
 
     public double calcularPorcentagemCancelamentosNoMes() {
 
@@ -457,7 +452,6 @@ public class AgendamentoService {
 
         return (cancelados * 100.0) / total;
     }
-
 
     public List<AgendaHojeDTO> buscarAgendaDeHoje() {
 
@@ -500,7 +494,6 @@ public class AgendamentoService {
 
         return agenda;
     }
-
 
     public Agendamento concluirAgendamento(Integer agendamentoId) {
 
