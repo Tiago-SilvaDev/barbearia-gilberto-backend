@@ -31,6 +31,9 @@ import com.barbearia.gilberto.repository.ServicoRepository;
 @Service
 public class AgendamentoService {
 
+    private static final ZoneId ZONA_BRASIL =
+            ZoneId.of("America/Sao_Paulo");
+
     @Autowired
     private HorarioTrabalhoService horarioTrabalhoService;
 
@@ -53,8 +56,8 @@ public class AgendamentoService {
 
         System.out.println("========== DIAGNÓSTICO DE AGENDAMENTO ==========");
         System.out.println("Horário escolhido: " + agendamento.getDataHoraInicio());
-        System.out.println("Horário do servidor: " + LocalDateTime.now());
-        System.out.println("Fuso do servidor: " + ZoneId.systemDefault());
+        System.out.println("Horário atual de Brasília: " + LocalDateTime.now(ZONA_BRASIL));
+        System.out.println("Fuso utilizado: " + ZONA_BRASIL);
         System.out.println("=================================================");
 
         Usuario usuario = usuarioRepository.findByEmail(email)
@@ -73,7 +76,9 @@ public class AgendamentoService {
 
         LocalDateTime dataHoraInicio = agendamento.getDataHoraInicio();
 
-        if (dataHoraInicio.isBefore(LocalDateTime.now())) {
+        LocalDateTime agora = LocalDateTime.now(ZONA_BRASIL);
+
+        if (dataHoraInicio.isBefore(agora)) {
             throw new IllegalArgumentException(
                     "Não é possível agendar para uma data passada!"
             );
@@ -289,7 +294,9 @@ public class AgendamentoService {
             );
         }
 
-        if (novaDataHoraInicio.isBefore(LocalDateTime.now())) {
+        LocalDateTime agora = LocalDateTime.now(ZONA_BRASIL);
+
+        if (novaDataHoraInicio.isBefore(agora)) {
             throw new IllegalArgumentException(
                     "Não é possível remarcar para uma data ou horário passado!"
             );
@@ -353,7 +360,7 @@ public class AgendamentoService {
 
     public List<Agendamento> buscarAgendamentosDoDia() {
 
-        LocalDate hoje = LocalDate.now();
+        LocalDate hoje = LocalDate.now(ZONA_BRASIL);
 
         LocalDateTime inicio = hoje.atStartOfDay();
         LocalDateTime fim = hoje.atTime(23, 59, 59);
@@ -412,7 +419,7 @@ public class AgendamentoService {
 
     public long contarCancelamentosNoMes() {
 
-        LocalDate hoje = LocalDate.now();
+        LocalDate hoje = LocalDate.now(ZONA_BRASIL);
 
         LocalDateTime inicio = hoje.withDayOfMonth(1).atStartOfDay();
 
@@ -430,7 +437,7 @@ public class AgendamentoService {
 
     public double calcularPorcentagemCancelamentosNoMes() {
 
-        LocalDate hoje = LocalDate.now();
+        LocalDate hoje = LocalDate.now(ZONA_BRASIL);
 
         LocalDateTime inicio = hoje.withDayOfMonth(1).atStartOfDay();
 
